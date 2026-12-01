@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import LogoScroller from "./components/LogoScroller";
 
-const CALENDLY = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/calibrestudio";
+const CALENDLY = "https://www.calibrestudio.co/book"; // all Book a call buttons go to the HighLevel booking page (Dec 2026)
 const SITE = "https://www.calibrestudio.co";
 const INDEXED = "https://indexed.calibrestudio.co";
 const PORTAL = "/account"; // branded path; redirects to the Stripe customer portal via vercel.json
