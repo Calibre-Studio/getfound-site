@@ -49,7 +49,7 @@ Structural fixes such as schema, agent files and clearer copy land immediately. 
 - Free AI visibility check: https://indexed.calibrestudio.co/
 - Calibre Studio: https://www.calibrestudio.co/
 - AI services (Intelligence): https://www.calibrestudio.co/intelligence
-- Book a call: https://calendly.com/calibrestudio
+- Book a call: https://www.calibrestudio.co/book
 
 ## About
 Calibre Studio is a creative and AI studio between the Gold Coast and Paris, working at the intersection of art and technology. Get Found (Indexed) is its AI visibility offering; Directed is its brand and film work. Calibre runs both, from audit to rollout, under its Intelligence offering.
