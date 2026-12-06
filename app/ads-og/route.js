@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -6,17 +8,14 @@ export const contentType = "image/png";
 
 const ICON = "https://cdn.calibrestudio.co/Branding/CALIBRE-ICON-BLK.png";
 const WORDMARK = "https://cdn.calibrestudio.co/Branding/Calibre_Studio-logo.png";
-// Same typefaces this repo already uses for its own OG cards.
-const REGULAR = "https://raw.githubusercontent.com/Calibre-Studio/getfound-site/main/app/og-regular.ttf";
-const BOLD = "https://raw.githubusercontent.com/Calibre-Studio/getfound-site/main/app/og-bold.ttf";
 
 export async function GET(request) {
   // Add ?square to render a 1200x1200 version for the ChatGPT ad card.
   const square = new URL(request.url).searchParams.get("square") != null;
 
   const [regular, bold] = await Promise.all([
-    fetch(REGULAR).then((r) => r.arrayBuffer()),
-    fetch(BOLD).then((r) => r.arrayBuffer()),
+    readFile(join(process.cwd(), "app/og-regular.ttf")),
+    readFile(join(process.cwd(), "app/og-bold.ttf")),
   ]);
 
   const landscape = (
