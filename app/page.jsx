@@ -10,8 +10,6 @@ const PORTAL = "/account"; // branded path; redirects to the Stripe customer por
 const LOGO = "https://framerusercontent.com/images/DNz730VdRk76gPUHXillIWOOI.png";
 const REEL = "https://cdn.calibrestudio.co/Motion/calibrestudio_directed_hero.mp4";
 
-// Stripe Payment Links. Swap these four placeholders for the live links and the
-// whole page is wired. Until then the buttons route to the free check.
 const STRIPE = {
   audit: process.env.NEXT_PUBLIC_STRIPE_AUDIT || INDEXED,
   sprint: process.env.NEXT_PUBLIC_STRIPE_SPRINT || INDEXED,
@@ -87,15 +85,15 @@ export default function Page() {
 
   useEffect(() => {
     document.body.classList.add("js");
-    const nodes = () => document.querySelectorAll(".reveal, .stagger, .r, .sg");
+    const nodes = () => document.querySelectorAll(".reveal, .r, .sg");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
-      document.querySelectorAll(".reveal, .stagger, .r, .sg, .hero-reveal").forEach((el) => el.classList.add("in"));
+      document.querySelectorAll(".reveal, .r, .sg, .hero-reveal").forEach((el) => el.classList.add("in"));
       return;
     }
 
     const vh = window.innerHeight || 0;
-    document.querySelectorAll(".reveal, .stagger, .r, .sg, .hero-reveal").forEach((el) => {
+    document.querySelectorAll(".reveal, .r, .sg, .hero-reveal").forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.top < vh * 0.92 && r.bottom > 0) el.classList.add("in");
     });
